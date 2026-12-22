@@ -1,0 +1,17 @@
+KAPIBARA - CORRECCIÓN VERCEL HOBBY
+
+Cambio:
+- Se dejaron los handlers originales en /handlers.
+- Se eliminó la copia de rutas individuales dentro de /api.
+- /api/index.js queda como única Serverless Function de Vercel.
+- Se conserva vercel.json con el rewrite de /api/* hacia /api?__route=...
+- No se modificaron variables de entorno ni datos de Neon.
+
+IMPORTANTE:
+1. Subir el contenido de esta carpeta a la rama main, reemplazando los archivos existentes.
+2. No subir archivos .env ni compartir DATABASE_URL o AUTH_SECRET.
+3. En Vercel, mantener las variables actuales y desplegar.
+4. Comprobar que Vercel detecte una sola función API.
+5. Probar login, logout, viajes, flota, usuarios, importación y exportación CSV.
+
+La corrección reduce el número de funciones generadas. No cambia el esquema ni borra datos de Neon.

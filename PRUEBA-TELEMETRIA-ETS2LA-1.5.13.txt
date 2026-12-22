@@ -1,0 +1,25 @@
+KAPIBARA 1.5.13 - PRUEBA DE MOTOR ETS2LA
+
+Esta es una versión de PRUEBA. No modifica Vercel ni Neon por sí sola.
+
+QUÉ CAMBIA
+- Sustituye el lector local de memoria SCS por el lector compartido de ETS2LA.
+- Conserva la coordenada mundial X/Z para el mapa Ceibo.
+- Envía velocidad en m/s (el servidor la convierte a km/h) y odómetro en km.
+- Rechaza muestras cuando ETS2 está pausado, no hay camión o el plugin dejó de publicar datos.
+- Mantiene el agente en segundo plano y su reinicio automático desde la app.
+- No depende de TruckSim GPS.
+
+IMPORTANTE: el DLL y el Python embebible se compilan/ensamblan en Windows mediante GitHub Actions.
+Este ZIP contiene el flujo de compilación. Antes de probar el botón Instalar telemetría:
+1. Este flujo ahora se ejecuta automáticamente cuando se sube a main (si GitHub Actions está habilitado).
+2. En GitHub, abrí Actions y verificá que “Build KAPIBARA ETS2LA telemetry engine” termine en verde. Si no arrancó, ejecutalo manualmente desde Run workflow.
+3. Confirmá que el release técnico “kapibara-ets2la-engine-v1.1.2” contenga “kapibara-ets2la-engine.zip”.
+4. Generá el EXE de prueba desde este código (el EXE anterior no contiene estos cambios).
+5. Instalá el motor desde la app, cerrá y volvé a abrir ETS2, y vinculá el conductor.
+
+El flujo de Actions necesita permiso de escritura de Contents para publicar el asset técnico. Si la ejecución falla, el release no se crea y el instalador seguirá devolviendo 404.
+La compilación en Actions debe terminar correctamente; este entorno no puede ejecutar Windows/MSVC,
+por lo que el DLL no viene falsamente incluido en este ZIP.
+
+Ceibo permanece en la app. La telemetría de prueba no altera los registros históricos ya guardados.

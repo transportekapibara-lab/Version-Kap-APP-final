@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel | Transporte Kapibara</title>
+  <link rel="icon" href="./carpinchito.ico" sizes="any" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="card header-card">
+<div class="brand">
+        <img src="./carpinchito.png" alt="Transporte Kapibara" class="logo" />
+        <div class="brand-copy">
+          <h1 class="brand-title">PANEL | TRANSPORTE KAPIBARA</h1>
+          <div class="brand-meta">
+            <span id="roleBadge" class="badge badge-muted">MODO PÚBLICO (SOLO LECTURA)</span>
+            <p class="rules">Límite Real 90km/h | Carrera 100 km/h | Inactividad: 1 días (Auto Inactivo)</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="adminActions" class="actions hidden">
+        <label class="btn btn-success">
+          Importar CSV
+          <input id="csvInput" type="file" accept=".csv,.txt,text/csv,application/vnd.ms-excel" hidden />
+        </label>
+        <button id="btnExportCsv" type="button" class="btn btn-info">Exportar CSV</button>
+        <button id="btnAdminPanel" type="button" class="btn btn-amber">Panel</button>
+        <button id="btnLogout" type="button" class="btn btn-danger-outline">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <section id="publicNotice" class="notice">
+      <strong>Sesión CERRADA | SOLO ADMINISTRADORES PUEDEN INICIAR SESIÓN - NO COMPARTIR USUARIO NI CONTRASEÑA -</strong>
+    </section>
+
+    <section class="kpis">
+      <div class="card kpi"><small>VIAJES REALIZADOS</small><strong id="kpiTotalTrips">0</strong></div>
+      <div class="card kpi"><small>VIAJES REALES (≤ 100 km/h)</small><strong id="kpiRealTrips" class="green">0</strong></div>
+      <div class="card kpi"><small>VIAJES CARRERA (&gt; 100 km/h)</small><strong id="kpiRaceTrips" class="amber">0</strong></div>
+      <div class="card kpi"><small>KILÓMETROS TOTALES</small><strong id="kpiKm" class="cyan">0 Km</strong></div>
+    </section>
+
+    <section class="card toolbar">
+      <div class="tabs">
+        <button class="tab active" data-tab="drivers">Conductores</button>
+        <button class="tab" data-tab="fleet">🗺️ Mapa Ceibo LIVE</button>
+        <button class="tab" data-tab="trips">Detalle de viajes</button>
+        <button class="tab" data-tab="ranking">Clasificación</button>
+        <button class="tab" data-tab="banned">Baneados</button>
+      </div>
+      <div class="filters">
+        <button class="chip active" data-mode="ALL">TODOS</button>
+        <button class="chip" data-mode="REAL">REAL</button>
+        <button class="chip" data-mode="RACE">CARRERA</button>
+        <input id="searchInput" type="search" placeholder="Buscar..." />
+      </div>
+    </section>
+
+    <section id="driverSectionsNav" class="card" style="padding:12px;display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-info active" data-driver-section="truckbook">🚛 Trayectoria TrucksBook</button>
+      <button type="button" class="btn btn-secondary" data-driver-section="telemetry">📡 Km realizados con telemetría</button>
+    </section>
+
+    <section id="mainTableCard" class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>CONDUCTOR</th>
+            <th>ESTADO</th>
+            <th>PERFIL TRUCKSBOOK</th>
+            <th>VIAJES</th>
+            <th>KM TOTAL</th>
+            <th>ÚLTIMA RUTA</th>
+            <th>TIEMPO SIN RUTEAR</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+
+    <section id="driverTelemetryWorkspace" class="card hidden" style="padding:14px;">
+      <div class="fleet-heading"><div><h2>📡 Km realizados con telemetría</h2><p class="muted">Kilómetros registrados por KAPIBARA LIVE, separados de los datos importados de TrucksBook.</p></div></div>
+      <div class="fleet-panel live-telemetry-stats-panel">
+        <div class="fleet-heading"><div><h3>📊 Kilómetros por conductor · Telemetría</h3><p class="muted">Acumulado exclusivamente de viajes registrados por KAPIBARA LIVE.</p></div></div>
+        <div id="liveDriverStats"><p class="muted">Todavía no hay kilómetros registrados por telemetría.</p></div>
+      </div>
+      <div class="fleet-panel live-trip-log-panel">
+        <div class="fleet-heading"><div><h3>📒 Bitácora de viajes LIVE</h3><p class="muted">Historial de recorridos, velocidades, excesos y muestras de telemetría.</p></div></div>
+        <div id="liveTripLog"><p class="muted">Los viajes aparecerán cuando un conductor inicie una ruta con telemetría.</p></div>
+      </div>
+    </section>
+
+    <section id="fleetWorkspace" class="card hidden">
+      <div class="fleet-heading">
+        <div><h2>🗺️ KAPIBARA CEIBO LIVE</h2><p class="muted">Ubicación en vivo de los conductores de ETS2 · Map Ceibo</p></div>
+        <button id="fleetRefresh" class="btn btn-secondary">Actualizar</button>
+      </div>
+      <div id="fleetMessage" class="msg"></div>
+      <div id="fleetKpis" class="fleet-kpis"></div>
+      <div class="fleet-panel fleet-live-panel">
+        <div class="fleet-heading"><div><h3>📡 Seguimiento en vivo</h3><p class="muted">Posiciones recibidas directamente desde el mundo del juego · actualización automática</p></div><span id="fleetLiveUpdated" class="muted">Esperando datos</span></div>
+        <div id="fleetLiveKpis" class="fleet-kpis"></div>
+        <div id="fleetLiveGrid" class="fleet-live-grid"><p class="muted">Todavía no hay conductores transmitiendo. Cada chofer debe instalar el plugin comunitario de telemetría SCS y ejecutar el agente KAPIBARA LIVE.</p></div>
+      </div>
+      <div class="fleet-panel" id="desktopControlsPanel" style="display:none">
+        <div class="fleet-heading"><div><h3>🖥️ KAPIBARA para Windows</h3><p class="muted">Configurá la telemetría y el inicio automático desde la aplicación instalada.</p></div><span id="desktopAppStatus" class="muted">Comprobando aplicación…</span></div>
+        <div class="fleet-form">
+          <label>Código de vinculación del conductor<input id="desktopDriverToken" type="password" autocomplete="off" placeholder="Pegá aquí el código generado por el administrador"></label>
+          <div class="actions"><button id="desktopSaveToken" type="button" class="btn btn-info">Vincular e iniciar telemetría</button><button id="desktopInstallTelemetry" type="button" class="btn btn-success">Instalar telemetría ETS2</button></div>
+          <label class="desktop-startup-option"><input id="desktopOpenAtLogin" type="checkbox"> Abrir KAPIBARA automáticamente al iniciar Windows</label>
+          <p id="desktopControlsMessage" class="muted" role="status"></p>
+        </div>
+      </div>
+      <div class="fleet-panel ceibo-map-panel">
+        <div class="fleet-heading">
+          <div><h3>🗺️ Mapa Ceibo · posiciones en vivo</h3><p class="muted">Cargá una imagen superior de Map Ceibo y vinculala con tres coordenadas reales del juego.</p></div>
+          <div class="ceibo-map-actions">
+            <label class="btn btn-info ceibo-file-label" for="ceiboMapFile">Cargar imagen del mapa</label>
+            <input id="ceiboMapFile" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+            <button id="ceiboResetMap" type="button" class="btn btn-secondary">Borrar mapa</button>
+          </div>
+        </div>
+        <div id="ceiboMapStatus" class="ceibo-map-status">Todavía no se cargó una imagen de Ceibo.</div>
+        <div class="ceibo-map-canvas-wrap"><canvas id="ceiboMapCanvas" aria-label="Mapa Ceibo con posiciones en vivo"></canvas></div>
+        <div class="ceibo-calibrator">
+          <div>
+            <h4>Calibración del mapa</h4>
+            <p class="muted">1. Hacé clic en un punto reconocible del mapa. 2. Ingresá las coordenadas X/Z que muestra el agente KAPIBARA LIVE cuando el camión está en ese mismo lugar. 3. Repetí en tres lugares separados y no alineados.</p>
+          </div>
+          <div class="ceibo-point-inputs">
+            <label>Coordenada X (m)<input id="ceiboWorldX" type="number" step="any" placeholder="Ej. -12500"></label>
+            <label>Coordenada Z (m)<input id="ceiboWorldZ" type="number" step="any" placeholder="Ej. 8400"></label>
+            <button id="ceiboSavePoint" type="button" class="btn btn-success">Guardar punto</button>
+            <button id="ceiboCalibrate" type="button" class="btn btn-amber">Calibrar mapa</button>
+          </div>
+          <div id="ceiboPointsList" class="ceibo-points-list"></div>
+          <p class="muted ceibo-map-footnote">La imagen y la calibración quedan guardadas en este equipo de administración. La posición es del mundo virtual de ETS2, no GPS real.</p>
+        </div>
+      </div>
+      <div class="fleet-layout">
+        <div class="fleet-panel">
+          <h3>Vehículos de la empresa</h3>
+          <div id="fleetVehicles"></div>
+        </div>
+        <div class="fleet-side">
+          <form id="vehicleForm" class="fleet-form">
+            <h3>+ Registrar camión</h3>
+            <label>Nombre identificador<input name="name" placeholder="Ej. Scania de Perty" required maxlength="80"></label>
+            <label>Marca<input name="brand" placeholder="Scania" required></label>
+            <label>Modelo<input name="model" placeholder="R 450" required></label>
+            <label>Patente / matrícula<input name="plate" placeholder="Opcional"></label>
+            <label>Color / configuración<input name="color" placeholder="Azul, 6x2..."></label>
+            <label>Kilometraje actual<input name="odometer" type="number" min="0" value="0"></label>
+            <label>Observaciones<input name="notes" placeholder="Notas del vehículo"></label>
+            <button class="btn btn-success" type="submit">Guardar vehículo</button>
+          </form>
+          <form id="assignmentForm" class="fleet-form">
+            <h3>Asignar camión</h3>
+            <label>Vehículo<select name="vehicleId" id="assignVehicle" required></select></label>
+            <label>Conductor<select name="driver" id="assignDriver" required></select></label>
+            <label>Observaciones<input name="notes" placeholder="Turno, acuerdo, etc."></label>
+            <button class="btn btn-info" type="submit">Confirmar asignación</button>
+          </form>
+          <form id="maintenanceForm" class="fleet-form">
+            <h3>Registrar mantenimiento</h3>
+            <label>Vehículo<select name="vehicleId" id="maintenanceVehicle" required></select></label>
+            <label>Tipo<select name="type"><option>Revisión</option><option>Reparación</option><option>Neumáticos</option><option>Motor</option><option>Transmisión</option><option>Otro</option></select></label>
+            <label>Descripción<input name="description" placeholder="Trabajo realizado / pendiente" required></label>
+            <label>Fecha<input name="date" type="date"></label>
+            <label>Kilometraje<input name="odometer" type="number" min="0"></label>
+            <label>Costo virtual (opcional)<input name="cost" type="number" min="0"></label>
+            <button class="btn btn-amber" type="submit">Guardar mantenimiento</button>
+          </form>
+        </div>
+      </div>
+      <div class="fleet-panel"><h3>Asignaciones e historial</h3><div id="fleetAssignments"></div></div>
+      <div class="fleet-panel"><h3>Mantenimientos</h3><div id="fleetMaintenance"></div></div>
+      <div class="fleet-panel"><h3>Estadísticas de flota</h3><div id="fleetStats"></div></div>
+      <div class="fleet-panel" id="livePairingPanel">
+        <h3>🔑 Vincular conductores al seguimiento en vivo</h3>
+        <p class="muted">Generá un código individual para cada conductor. El código se muestra una sola vez; compartilo únicamente con ese conductor.</p>
+        <form id="livePairingForm" class="fleet-form fleet-pairing-form">
+          <label>Conductor<select id="livePairDriver" name="driver" required></select></label>
+          <button class="btn btn-info" type="submit">Generar código de vinculación</button>
+        </form>
+        <div id="livePairingResult" class="hidden"></div>
+        <div id="liveTokensList"></div>
+      </div>
+    </section>
+
+    <section id="adminWorkspace" class="card admin-workspace hidden">
+      <div class="subtabs">
+        <button class="subtab active" data-subtab="mine">Panel</button>
+        <button class="subtab" data-subtab="drivers-ids">Conductores e IDs</button>
+        <button class="subtab" data-subtab="bans">Sanciones / Baneos</button>
+        <button class="subtab" data-subtab="staff">Roles</button>
+        <button class="subtab" data-subtab="config">Configuración VTC</button>
+        <button class="subtab" data-subtab="audit">Auditoría</button>
+        <button class="subtab" data-subtab="backups">Backups y Limpieza</button>
+      </div>
+      <div id="adminSubcontent" class="subcontent"></div>
+    </section>
+
+    <dialog id="staffModal" class="card">
+      <h3>Editar miembro del Staff</h3>
+      <form id="staffEditForm">
+        <input type="hidden" name="id" />
+        <label>Usuario
+          <input type="text" name="username" autocomplete="username" required />
+        </label>
+        <label>Nombre visible
+          <input type="text" name="name" autocomplete="name" required />
+        </label>
+        <label>Rol
+          <select name="role">
+            <option value="OWNER">OWNER</option>
+            <option value="ADMIN">ADMIN</option>
+            <option value="MODERADOR">MODERADOR</option>
+            <option value="USUARIO">USUARIO</option>
+          </select>
+        </label>
+        <label>
+          <input type="checkbox" name="active" /> Activo
+        </label>
+        <label>Nueva contraseña opcional (mín. 4)
+          <input type="password" name="resetPassword" autocomplete="new-password" minlength="4" />
+        </label>
+        <div class="actions">
+          <button type="button" id="cancelStaffEdit" class="btn btn-secondary">Cancelar</button>
+          <button type="submit" class="btn btn-amber">Guardar cambios</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="createStaffModal" class="card">
+  <h3>Agregar nueva cuenta de Staff</h3>
+  <form id="createStaffForm">
+    <label>Usuario
+      <input type="text" name="username" autocomplete="off" placeholder="ej. carlos" required />
+    </label>
+    <label>Nombre visible
+      <input type="text" name="name" autocomplete="off" placeholder="ej. Carlos" required />
+    </label>
+    <label>Rol
+      <select name="role" required>
+        <option value="USUARIO">USUARIO</option>
+        <option value="MODERADOR">MODERADOR</option>
+        <option value="ADMIN">ADMIN</option>
+        <option value="OWNER">OWNER</option>
+      </select>
+    </label>
+    <label>Contraseña inicial (mín. 4)
+      <input type="password" name="password" autocomplete="new-password" minlength="4" required />
+    </label>
+    <p id="createStaffMsg" class="msg"></p>
+    <div class="actions">
+      <button type="button" id="cancelCreateStaff" class="btn btn-secondary">Cancelar</button>
+      <button type="submit" class="btn btn-success">Crear cuenta</button>
+    </div>
+  </form>
+</dialog>
+    <section id="loginCard" class="auth-card">
+      <img src="./kapibara-login-logo.png" alt="Transporte Kapibara" class="login-logo" />
+      <h2>APP TRANSPORTE KAPIBARA</h2>
+      <div class="login-divider"></div>
+      <p class="login-description">Bienvenido a la plataforma de gestión de conductores, viajes y telemetría de <strong>Transporte Kapibara</strong>.</p>
+      <p class="login-prompt">Iniciá sesión para continuar.</p>
+      <form id="loginForm" class="login-form">
+        <input name="username" autocomplete="username" placeholder="Usuario" required />
+        <input name="password" type="password" autocomplete="current-password" placeholder="Contraseña" required />
+        <button type="submit" class="btn login-submit">🚛 Iniciar Sesión</button>
+      </form>
+      <button id="btnToggleRegister" type="button" class="login-link">＋ Registrarse</button>
+      <button id="btnToggleChangePass" type="button" class="login-link">🔑 Cambiar contraseña</button>
+      <form id="registerForm" class="login-form hidden">
+        <input name="name" autocomplete="name" placeholder="Nombre y apellido" maxlength="80" required />
+        <input name="username" autocomplete="username" placeholder="Elegí un usuario" minlength="3" maxlength="32" required />
+        <input name="password" type="password" autocomplete="new-password" placeholder="Contraseña (mín. 6 caracteres)" minlength="6" required />
+        <input name="confirmPassword" type="password" autocomplete="new-password" placeholder="Repetir contraseña" minlength="6" required />
+        <button type="submit" class="btn login-submit">Crear cuenta</button>
+      </form>
+      <form id="changePassForm" class="login-form hidden">
+        <input name="username" autocomplete="username" placeholder="Usuario" required />
+        <input name="currentPassword" type="password" autocomplete="current-password" placeholder="Contraseña actual" required />
+        <input name="newPassword" type="password" autocomplete="new-password" minlength="4" placeholder="Nueva contraseña (mín. 4)" required />
+        <input name="confirmPassword" type="password" autocomplete="new-password" minlength="4" placeholder="Confirmar nueva clave" required />
+        <button type="submit" class="btn login-submit">Guardar contraseña</button>
+      </form>
+      <p id="authMsg" class="msg login-message"></p>
+      <p class="login-footer">Transporte Kapibara © 2026</p>
+    </section>
+  </main>
+  <script src="./fleet.js" type="module"></script>
+  <script src="./app.js" type="module"></script>
+  <footer class="app-footer">
+    <a
+      class="btn btn-info"
+      href=""
+      download="
+      rel="noopener noreferrer"
+    >
+      Descargar TRK-Kapibara para Windows
+    </a>
+    <a
+      class="btn btn-discord"
+      href="https://discord.gg/DQejFhcVVH"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Discord
+    </a>
+    <a
+      class="btn btn-whatsapp"
+      href="https://chat.whatsapp.com/GWSBt10IkUwJebAAEG6DUX"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      WhatsApp
+    </a>
+  </footer>
+</body>
+</html>

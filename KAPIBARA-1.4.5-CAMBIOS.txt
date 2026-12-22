@@ -1,0 +1,10 @@
+KAPIBARA 1.4.5 - MINIMIZAR A LA BANDEJA DE WINDOWS
+
+- Al pulsar minimizar (-), la ventana se oculta y KAPIBARA permanece ejecutándose en segundo plano.
+- Aparece el icono de KAPIBARA en el área de notificación de Windows (junto al reloj).
+- Doble clic en el icono o la opción Abrir KAPIBARA vuelve a mostrar la ventana.
+- Clic derecho en el icono permite elegir Salir de KAPIBARA.
+- El agente KAPIBARA LIVE sigue activo mientras la aplicación permanece en segundo plano.
+
+Para aplicar este cambio hay que generar e instalar el nuevo ejecutable de Windows.
+La web alojada en Vercel no cambia por esta función de escritorio.

@@ -1,0 +1,9 @@
+KAPIBARA 1.4.8 - CORRECCIÓN DE CREACIÓN DE CUENTAS
+
+Se corrigió el formulario "Agregar nueva cuenta de Staff".
+El campo visible "Nombre" se leía mediante form.name, que es una propiedad
+propia del formulario HTML y podía devolver un valor vacío en vez del input.
+Ahora todos los campos se leen con form.elements.namedItem(...).
+
+También se agregó una validación clara para la contraseña mínima de 4 caracteres.
+No se modificó el esquema de Neon ni se borran usuarios o viajes.

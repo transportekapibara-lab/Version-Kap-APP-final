@@ -1,0 +1,25 @@
+KAPIBARA CEIBO LIVE 1.4.1 - FIX LIMITE VERCEL HOBBY
+
+Este paquete agrupa las rutas HTTP existentes en una sola Serverless Function:
+- /api/auth/*
+- /api/admin/*
+- /api/users
+- /api/trips/*
+- /api/fleet
+- /api/fleet/live
+
+Los handlers originales están en /handlers (fuera de /api), y /api/index.js
+los distribuye según el parámetro interno __route.
+
+vercel.json reescribe /api/* hacia /api?__route=... para que Vercel genere
+una única función en vez de una función por cada archivo de ruta.
+
+DESPLIEGUE
+1. Reemplazá el contenido del repositorio/carpeta del proyecto por este paquete,
+   o aplicá sus cambios manteniendo tu .env y las variables configuradas en Vercel.
+2. Conservá las variables DATABASE_URL o POSTGRES_URL y AUTH_SECRET actuales.
+3. Hacé commit y push a la rama conectada a Vercel, o ejecutá `vercel --prod`.
+4. En Vercel, confirmá que el deployment enumere una sola función API.
+
+No se deben borrar ni cambiar las variables de entorno ni la base Neon existente.
+Los archivos originales de los handlers se mantienen, solo se movieron fuera de /api.

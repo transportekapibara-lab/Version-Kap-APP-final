@@ -1,0 +1,3 @@
+KAPIBARA 1.5.2 - Corrección del instalador de telemetría
+
+Se corrigió un error que eliminaba la carpeta temporal antes de verificar el archivo DLL descargado. La verificación ahora se realiza antes de borrar los archivos temporales.

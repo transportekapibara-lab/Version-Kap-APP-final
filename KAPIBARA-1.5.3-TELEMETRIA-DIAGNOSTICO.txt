@@ -1,0 +1,8 @@
+KAPIBARA 1.5.3 - diagnóstico del instalador de telemetría
+
+- Se corrigió el manejo de la solicitud UAC de Windows con argumentos de proceso correctamente entrecomillados.
+- El instalador registra la etapa exacta, el tipo de excepción y la línea del error.
+- La aplicación muestra el detalle del fallo y conserva un registro install-debug.log en la carpeta de datos de KAPIBARA.
+- Se mantiene intacta la configuración de la web, Vercel y Neon.
+
+Importante: esta versión incorpora diagnóstico reforzado, pero no fue posible ejecutarla en Windows desde este entorno.
