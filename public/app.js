@@ -538,6 +538,21 @@ function renderMainTable() {
       const elapsed = formatElapsed(latest.lastTripAtMs);
       const inactive = latest.lastTripAtMs > 0 && elapsedMs > state.config.inactiveDays * 864e5;
       const avgKm = Math.round(getAvgKm(d)).toLocaleString('es-AR');
+      const isBanned = Boolean(d.banned) || bannedNames.has(String(d.name || '').trim().toLowerCase());
+      if (isBanned) {
+        return `
+          <tr>
+            <td><strong class="muted">#${pos}</strong></td>
+            <td><strong>${d.name}</strong></td>
+            <td><span class="pill pill-banned">Baneado</span></td>
+            <td class="muted">-</td>
+            <td class="muted">-</td>
+            <td class="muted">-</td>
+            <td class="muted">-</td>
+            <td class="muted">-</td>
+          </tr>
+        `;
+      }
 
       return `
         <tr>
@@ -588,7 +603,19 @@ function renderMainTable() {
     const idleClass = isRaceDriversView
       ? (idle.hasRaceTrip ? 'amber' : 'muted')
       : (idle.text.includes('d') ? 'amber' : '');
-    return `
+    if (isBanned) {
+      return `
+        <tr>
+          <td><strong>${d.name}</strong></td>
+          <td><span class="pill pill-banned">Baneado</span></td>
+          <td class="muted">-</td>
+          <td class="muted">-</td>
+          <td class="muted">-</td>
+          <td class="muted">-</td>
+          <td class="muted">-</td>
+        </tr>
+      `;
+    } `
       <tr>
         <td><strong>${d.name}</strong></td>
         <td><span class="pill ${statusClass}">${statusLabel}</span></td>
