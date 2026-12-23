@@ -114,32 +114,6 @@
           <p id="desktopControlsMessage" class="muted" role="status"></p>
         </div>
       </div>
-      <div class="fleet-panel ceibo-map-panel">
-        <div class="fleet-heading">
-          <div><h3>🗺️ Mapa Ceibo · posiciones en vivo</h3><p class="muted">Cargá una imagen superior de Map Ceibo y vinculala con tres coordenadas reales del juego.</p></div>
-          <div class="ceibo-map-actions">
-            <label class="btn btn-info ceibo-file-label" for="ceiboMapFile">Cargar imagen del mapa</label>
-            <input id="ceiboMapFile" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
-            <button id="ceiboResetMap" type="button" class="btn btn-secondary">Borrar mapa</button>
-          </div>
-        </div>
-        <div id="ceiboMapStatus" class="ceibo-map-status">Todavía no se cargó una imagen de Ceibo.</div>
-        <div class="ceibo-map-canvas-wrap"><canvas id="ceiboMapCanvas" aria-label="Mapa Ceibo con posiciones en vivo"></canvas></div>
-        <div class="ceibo-calibrator">
-          <div>
-            <h4>Calibración del mapa</h4>
-            <p class="muted">1. Hacé clic en un punto reconocible del mapa. 2. Ingresá las coordenadas X/Z que muestra el agente KAPIBARA LIVE cuando el camión está en ese mismo lugar. 3. Repetí en tres lugares separados y no alineados.</p>
-          </div>
-          <div class="ceibo-point-inputs">
-            <label>Coordenada X (m)<input id="ceiboWorldX" type="number" step="any" placeholder="Ej. -12500"></label>
-            <label>Coordenada Z (m)<input id="ceiboWorldZ" type="number" step="any" placeholder="Ej. 8400"></label>
-            <button id="ceiboSavePoint" type="button" class="btn btn-success">Guardar punto</button>
-            <button id="ceiboCalibrate" type="button" class="btn btn-amber">Calibrar mapa</button>
-          </div>
-          <div id="ceiboPointsList" class="ceibo-points-list"></div>
-          <p class="muted ceibo-map-footnote">La imagen y la calibración quedan guardadas en este equipo de administración. La posición es del mundo virtual de ETS2, no GPS real.</p>
-        </div>
-      </div>
       <div class="fleet-layout">
         <div class="fleet-panel">
           <h3>Vehículos de la empresa</h3>
@@ -296,20 +270,20 @@
   <script src="./app.js" type="module"></script>
   <footer class="app-footer">
     <a
-      class="btn btn-info"
-      href=""
-      download="
-      rel="noopener noreferrer"
-    >
-      Descargar TRK-Kapibara para Windows
-    </a>
-    <a
       class="btn btn-discord"
       href="https://discord.gg/DQejFhcVVH"
       target="_blank"
       rel="noopener noreferrer"
     >
       Discord
+    </a>
+        <a
+      class="btn btn-info"
+      href=""
+      download="
+      rel="noopener noreferrer"
+    >
+      Buscar Actualizaciones
     </a>
     <a
       class="btn btn-whatsapp"
