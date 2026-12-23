@@ -114,42 +114,6 @@
           <p id="desktopControlsMessage" class="muted" role="status"></p>
         </div>
       </div>
-      <div class="fleet-layout">
-        <div class="fleet-panel">
-          <h3>Vehículos de la empresa</h3>
-          <div id="fleetVehicles"></div>
-        </div>
-        <div class="fleet-side">
-          <form id="vehicleForm" class="fleet-form">
-            <h3>+ Registrar camión</h3>
-            <label>Nombre identificador<input name="name" placeholder="Ej. Scania de Perty" required maxlength="80"></label>
-            <label>Marca<input name="brand" placeholder="Scania" required></label>
-            <label>Modelo<input name="model" placeholder="R 450" required></label>
-            <label>Patente / matrícula<input name="plate" placeholder="Opcional"></label>
-            <label>Color / configuración<input name="color" placeholder="Azul, 6x2..."></label>
-            <label>Kilometraje actual<input name="odometer" type="number" min="0" value="0"></label>
-            <label>Observaciones<input name="notes" placeholder="Notas del vehículo"></label>
-            <button class="btn btn-success" type="submit">Guardar vehículo</button>
-          </form>
-          <form id="assignmentForm" class="fleet-form">
-            <h3>Asignar camión</h3>
-            <label>Vehículo<select name="vehicleId" id="assignVehicle" required></select></label>
-            <label>Conductor<select name="driver" id="assignDriver" required></select></label>
-            <label>Observaciones<input name="notes" placeholder="Turno, acuerdo, etc."></label>
-            <button class="btn btn-info" type="submit">Confirmar asignación</button>
-          </form>
-          <form id="maintenanceForm" class="fleet-form">
-            <h3>Registrar mantenimiento</h3>
-            <label>Vehículo<select name="vehicleId" id="maintenanceVehicle" required></select></label>
-            <label>Tipo<select name="type"><option>Revisión</option><option>Reparación</option><option>Neumáticos</option><option>Motor</option><option>Transmisión</option><option>Otro</option></select></label>
-            <label>Descripción<input name="description" placeholder="Trabajo realizado / pendiente" required></label>
-            <label>Fecha<input name="date" type="date"></label>
-            <label>Kilometraje<input name="odometer" type="number" min="0"></label>
-            <label>Costo virtual (opcional)<input name="cost" type="number" min="0"></label>
-            <button class="btn btn-amber" type="submit">Guardar mantenimiento</button>
-          </form>
-        </div>
-      </div>
       <div class="fleet-panel"><h3>Asignaciones e historial</h3><div id="fleetAssignments"></div></div>
       <div class="fleet-panel"><h3>Mantenimientos</h3><div id="fleetMaintenance"></div></div>
       <div class="fleet-panel"><h3>Estadísticas de flota</h3><div id="fleetStats"></div></div>
