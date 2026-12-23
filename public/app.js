@@ -50,6 +50,12 @@ function saveDeletedDrivers(list) {
   localStorage.setItem(DELETED_DRIVERS_KEY, JSON.stringify(unique));
 }
 
+function isDriverDeleted(name) {
+  const key = String(name || '').trim().toLowerCase();
+  if (!key) return false;
+  return loadDeletedDrivers().includes(key);
+}
+
 function getActiveDrivers() {
   const deleted = new Set(loadDeletedDrivers());
   return (state.drivers || []).filter(d => !deleted.has(String(d.name || '').trim().toLowerCase()));
@@ -98,6 +104,7 @@ function parseTripTimestamp(value) {
     if (valid && !Number.isNaN(date.getTime())) return date.getTime();
   }
 
+  // Interpret slash/dot dates as DD/MM/YYYY, matching TrucksBook exports in es-AR.
   const dayFirstMatch = raw.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
   if (dayFirstMatch) {
     const [, d, m, y, hh = '0', mm = '0', ss = '00'] = dayFirstMatch;
@@ -418,6 +425,8 @@ $('createStaffForm')?.addEventListener('submit', async (e) => {
 
   const form = e.currentTarget;
   const msgEl = $('createStaffMsg');
+  // Use elements.namedItem: form.name is a built-in HTMLFormElement
+  // property and can mask the input whose name is also "name".
   const usernameInput = form.elements.namedItem('username');
   const nameInput = form.elements.namedItem('name');
   const roleInput = form.elements.namedItem('role');
@@ -482,7 +491,6 @@ function renderMainTable() {
   const deletedSet = new Set(loadDeletedDrivers());
   const activeDrivers = getActiveDrivers();
   const activeTrips = (state.trips || []).filter(t => !deletedSet.has(String(t.driver || '').trim().toLowerCase()));
-  const bannedNames = new Set((state.banned || []).map(b => String(b?.name || b || '').trim().toLowerCase()));
 
   if (state.tab === 'trips') {
     thead.innerHTML = '<th>CONDUCTOR</th><th>ORIGEN</th><th>DESTINO</th><th>KM</th><th>VEL. MÁX</th><th>FECHA</th>';
@@ -524,22 +532,6 @@ function renderMainTable() {
 
     tbody.innerHTML = ranked.map((d, idx) => {
       const pos = idx + 1;
-      const isBanned = Boolean(d.banned) || bannedNames.has(String(d.name || '').trim().toLowerCase());
-      if (isBanned) {
-        return `
-          <tr>
-            <td><strong class="muted">#${pos}</strong></td>
-            <td><strong>${d.name}</strong></td>
-            <td><span class="pill pill-banned">Baneado</span></td>
-            <td class="muted">-</td>
-            <td class="muted">-</td>
-            <td class="muted">-</td>
-            <td class="muted">-</td>
-            <td class="muted">-</td>
-          </tr>
-        `;
-      }
-
       const medal = pos === 1 ? '🥇 ' : pos === 2 ? '🥈 ' : pos === 3 ? '🥉 ' : '';
       const latest = getDriverLatestActivity(d);
       const elapsedMs = getElapsedMs(latest.lastTripAtMs);
@@ -583,28 +575,15 @@ function renderMainTable() {
 
   const currentMode = String(state.mode || 'ALL').toUpperCase();
   const isRaceDriversView = state.tab === 'drivers' && (currentMode === 'RACE' || currentMode === 'CARRERA');
+  const bannedNames = new Set((state.banned || []).map(b => String(b?.name || b || '').trim().toLowerCase()));
 
   tbody.innerHTML = list.map(d => {
-    const isBanned = state.tab === 'banned' || Boolean(d.banned) || bannedNames.has(String(d.name || '').trim().toLowerCase());
-    if (isBanned) {
-      return `
-        <tr>
-          <td><strong>${d.name}</strong></td>
-          <td><span class="pill pill-banned">Baneado</span></td>
-          <td class="muted">-</td>
-          <td class="muted">-</td>
-          <td class="muted">-</td>
-          <td class="muted">-</td>
-          <td class="muted">-</td>
-        </tr>
-      `;
-    }
-
     const latest = getDriverLatestActivity(d);
     const idle = getDriverIdleMetrics(d);
     const inactive = latest.lastTripAtMs > 0 && getElapsedMs(latest.lastTripAtMs) > state.config.inactiveDays * 864e5;
-    const statusClass = inactive ? 'pill-inactive' : 'pill-active';
-    const statusLabel = inactive ? 'Inactivo' : 'Activo';
+    const isBanned = state.tab === 'banned' || Boolean(d.banned) || bannedNames.has(String(d.name || '').trim().toLowerCase());
+    const statusClass = isBanned ? 'pill-banned' : (inactive ? 'pill-inactive' : 'pill-active');
+    const statusLabel = isBanned ? 'Baneado' : (inactive ? 'Inactivo' : 'Activo');
     const tbId = resolveTrucksbookId(d);
     const idleClass = isRaceDriversView
       ? (idle.hasRaceTrip ? 'amber' : 'muted')
@@ -1384,6 +1363,7 @@ document.addEventListener('click', async (e) => {
 });
 
 refreshAll();
+// Mantiene las instalaciones abiertas sincronizadas con los cambios de otros usuarios.
 let kapibaraRefreshBusy = false;
 setInterval(async () => {
   if (document.hidden || kapibaraRefreshBusy) return;

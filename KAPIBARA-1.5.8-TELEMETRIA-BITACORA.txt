@@ -1,0 +1,10 @@
+KAPIBARA 1.5.8 — TELEMETRÍA, VIAJES Y BITÁCORA
+
+- Registra velocidad máxima por viaje y clasifica automáticamente como CARRERA cuando supera el límite configurado (100 km/h por defecto).
+- Registra distancia planificada, kilómetros recorridos desde el odómetro y distancia restante del navegador del juego.
+- Guarda bitácora con inicio/fin, carga, origen/destino, camión, muestras periódicas, posición, combustible, RPM y eventos de exceso de velocidad.
+- Agrega estadísticas de kilómetros de telemetría por conductor, separadas de los registros importados desde TrucksBook.
+- Los viajes finalizados por telemetría se integran al listado, ranking y clasificación REAL/CARRERA sin modificar el CSV histórico.
+- Corrige las lecturas de los canales de velocidad, RPM, combustible, odómetro, distancia de ruta y velocidad límite del mapa de memoria SCS.
+
+IMPORTANTE: la distancia recorrida se calcula con la diferencia del odómetro del juego al inicio y al final del trabajo. La distancia restante usa la navegación del juego cuando está disponible; si no, se estima con la distancia planificada menos los kilómetros recorridos.

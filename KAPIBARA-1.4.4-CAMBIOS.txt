@@ -1,0 +1,9 @@
+KAPIBARA 1.4.4 - CAMBIOS DE INICIO
+
+- Pantalla de acceso con la imagen proporcionada como fondo.
+- Título actualizado a APP TRANSPORTE KAPIBARA.
+- Botón Registrarse con formulario funcional.
+- Los registros nuevos quedan inactivos hasta que un OWNER los apruebe desde la gestión de staff.
+- Se mantiene el router único /api/index.js para el límite de funciones de Vercel Hobby.
+
+Nota: la aprobación es necesaria antes de iniciar sesión. No se habilitan cuentas públicas automáticamente.

@@ -1,0 +1,3 @@
+KAPIBARA 1.5.10
+
+Corrección: la clasificación CARRERA y la velocidad máxima de telemetría solo se actualizan cuando avanza el odómetro real del camión. El movimiento de cámara libre (F5/cámara 0) no genera kilómetros ni excesos de velocidad falsos.

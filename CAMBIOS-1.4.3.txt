@@ -1,0 +1,18 @@
+KAPIBARA CEIBO LIVE 1.4.3
+
+CAMBIOS
+- Pantalla de inicio de sesión centrada, a pantalla completa y con estilo Rutas Argentinas.
+- El contenido del panel queda oculto mientras no hay una sesión iniciada.
+- La aplicación de Windows inicia el agente SCS de telemetría en segundo plano al abrirse, si existe un código individual válido en config.json.
+- Al cerrar KAPIBARA, se detiene el agente de telemetría. Ya no hace falta ejecutar INICIAR-KAPIBARA-LIVE.bat.
+
+CONFIGURACIÓN ÚNICA DE TELEMETRÍA
+1. Desde el panel web, generar el código individual del conductor en Mapa Ceibo LIVE > Seguimiento en vivo.
+2. Abrir %APPDATA%\KAPIBARA Ceibo Live\live-agent\config.json.
+3. Pegar el código en driverToken y guardar.
+4. Cerrar y volver a abrir KAPIBARA Ceibo Live.
+5. ETS2 debe tener instalado el plugin SCS en bin\win_x64\plugins y estar abierto dentro del juego.
+
+Si config.json no existe, la aplicación crea una copia inicial de config.json.example al primer inicio.
+Los logs del agente se guardan en %APPDATA%\KAPIBARA Ceibo Live\live-agent\agent.log.
+La instalación del plugin SCS sigue siendo un paso único por PC; esta versión automatiza el inicio del agente, no la instalación del DLL.

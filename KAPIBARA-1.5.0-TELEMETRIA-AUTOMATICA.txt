@@ -1,0 +1,18 @@
+KAPIBARA 1.5.0 - TELEMETRIA AUTOMATICA
+
+- Instalador integrado y oculto, sin ejecutar BAT ni abrir consola.
+- Deteccion automatica de la instalacion Steam de Euro Truck Simulator 2.
+- Si no se detecta ETS2, se solicita elegir la carpeta una sola vez.
+- El unico permiso manual esperado es confirmar UAC de Windows para instalar el DLL.
+- El instalador verifica SHA-256, crea respaldo del DLL existente y guarda estado/errores.
+- Vinculacion valida el formato y consulta al servidor para confirmar que el código existe y no fue revocado.
+- Si el servidor rechaza el código, el motivo queda registrado en agent.log.
+- Al vincular, KAPIBARA se configura para iniciar con Windows.
+- Cerrar la ventana o minimizar deja KAPIBARA en la bandeja; el agente sigue en segundo plano.
+- Si el agente se cierra inesperadamente, la app intenta reiniciarlo.
+
+IMPORTANTE: cerrar KAPIBARA desde “Salir de KAPIBARA” detiene la telemetria.
+ETS2 debe reiniciarse despues de instalar el plugin. La compatibilidad con otros plugins
+(como TrucksBook) debe probarse en el equipo donde se usa ETS2.
+
+- GitHub Actions compila el instalador Windows automaticamente al subir cambios a main; no hace falta ejecutar GENERAR-EXE-WINDOWS.bat.

@@ -1,0 +1,10 @@
+KAPIBARA 1.4.6 - CONTROLES DE WINDOWS
+
+- Se agrega una sección visible únicamente en la aplicación Electron de Windows.
+- Permite seleccionar la carpeta de ETS2 y ejecutar el instalador oficial del plugin SCS desde la app, sin abrir manualmente un BAT. Windows puede solicitar elevación UAC para copiar el plugin a la carpeta del juego.
+- Permite guardar el código de vinculación individual generado por el administrador y arrancar el agente KAPIBARA LIVE.
+- Permite activar/desactivar el inicio automático de KAPIBARA al iniciar Windows mediante la configuración de inicio de sesión de Electron.
+- La aplicación web normal no muestra ni ejecuta estos controles locales.
+
+IMPORTANTE SOBRE EL MAPA CEIBO
+El mapa actual necesita una imagen superior real de Map Ceibo y una calibración con tres pares de coordenadas X/Z del mundo ETS2. Sin esa imagen y esos puntos, no se pueden ubicar correctamente los camiones en la imagen. La telemetría transmite coordenadas X/Z del mundo virtual, no GPS real.

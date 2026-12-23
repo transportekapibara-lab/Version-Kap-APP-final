@@ -1,0 +1,14 @@
+KAPIBARA 1.5.15 - corrección del disparador de compilación ETS2LA
+
+IMPORTANTE: este ZIP no contiene el motor ETS2LA compilado. GitHub Actions debe compilarlo y publicar el asset antes de instalar la telemetría.
+
+Para actualizar el repositorio:
+1. Descomprimí este ZIP en tu PC.
+2. Entrá en la carpeta KAPIBARA-WINDOWS-main.
+3. Subí a la raíz de la rama main TODO el CONTENIDO de esa carpeta (no subas el ZIP como un único archivo ni anides la carpeta KAPIBARA-WINDOWS-main dentro del repositorio).
+4. Verificá que el archivo quede exactamente en .github/workflows/build-ets2la-engine.yml.
+5. En GitHub abrí Actions y ejecutá/esperá "Build KAPIBARA ETS2LA telemetry engine".
+6. La ejecución debe finalizar en verde y crear la publicación kapibara-ets2la-engine-v1.1.2 con el archivo kapibara-ets2la-engine.zip.
+7. Recién entonces volvé a instalar la telemetría desde KAPIBARA.
+
+Si Actions falla, el 404 continuará porque el archivo descargable no se habrá publicado.

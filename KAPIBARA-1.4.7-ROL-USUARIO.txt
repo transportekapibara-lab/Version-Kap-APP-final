@@ -1,0 +1,11 @@
+KAPIBARA 1.4.7 - NUEVO ROL USUARIO Y APROBACIONES
+
+- Se agrega el rol USUARIO como rol básico de solo lectura.
+- Los registros públicos se crean con rol USUARIO, inactivos y pendientes de aprobación.
+- Moderadores, ADMIN y OWNER pueden revisar la lista de cuentas, aprobar/activar, desactivar y asignar roles.
+- Solo OWNER puede asignar o quitar el rol OWNER y crear cuentas de staff.
+- Las aprobaciones y cambios de rol quedan registrados en auditoría.
+- Las cuentas pendientes muestran el estado "Pendiente de aprobación".
+- El rol USUARIO no recibe permisos de gestión reservados al staff.
+
+Instalación: reemplazar los archivos del repositorio por el contenido de este paquete y esperar el despliegue de Vercel. No borrar variables de entorno ni la base Neon.

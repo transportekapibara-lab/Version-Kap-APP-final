@@ -1,0 +1,13 @@
+KAPIBARA 1.4.9 - COMPROBACIÓN DE ACTUALIZACIONES (WINDOWS)
+
+Se agregó a la aplicación Electron el botón "Buscar actualizaciones".
+Consulta la última publicación (GitHub Release) del repositorio
+transportekapibara-lab/KAPIBARA-WINDOWS y compara su tag de versión con
+la versión instalada. Si está actualizada, lo informa; si hay una nueva,
+abre la página de la publicación para descargarla.
+
+IMPORTANTE:
+El botón consulta GitHub Releases, no los commits de la rama main.
+Para detectar una versión nueva hay que crear una publicación (Release)
+en GitHub con un tag semántico, por ejemplo v1.4.9, y adjuntar el instalador.
+No instala silenciosamente ni modifica datos. Solo aparece en el EXE.

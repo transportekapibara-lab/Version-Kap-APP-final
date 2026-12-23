@@ -1,0 +1,9 @@
+KAPIBARA 1.5.12 - Corrección telemetría
+
+- La velocidad del SDK se publica sin depender de que haya una carga o de que el odómetro haya avanzado en ese mismo instante.
+- La detección de movimiento para crear recorridos sin carga y validar carreras usa exclusivamente el avance del odómetro; deja de usar coordenadas que pueden alterarse con la cámara libre.
+- La carrera se clasifica cuando el odómetro avanza y la velocidad real informada por el SDK supera el límite.
+- Los viajes de telemetría ya no se clasifican como carrera en la interfaz solamente por el valor maxSpeed; se respeta la marca race generada por la validación.
+
+Verificación local: node --check handlers/fleet/live.js; node --check handlers/trips/index.js; node --check public/app.js; JSON de package.json válido.
+Pendiente: prueba con ETS2 real en Windows.

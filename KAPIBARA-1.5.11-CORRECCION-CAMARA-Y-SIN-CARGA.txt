@@ -1,0 +1,9 @@
+KAPIBARA 1.5.11 - Corrección de cámara libre y recorridos sin carga
+
+- La validación de movimiento usa el desplazamiento del world-placement del camión y/o el odómetro, no solamente el odómetro.
+- La cámara libre no debería generar movimiento del camión ni clasificar carrera.
+- Se registran recorridos sin carga cuando se detecta movimiento real del vehículo.
+- Un recorrido sin carga finaliza después de 90 segundos detenido.
+- La velocidad se registra sin depender de que exista una carga asignada.
+
+Requiere prueba en ETS2 real; la escala de posición y el comportamiento de cámara deben validarse en el equipo del usuario.
