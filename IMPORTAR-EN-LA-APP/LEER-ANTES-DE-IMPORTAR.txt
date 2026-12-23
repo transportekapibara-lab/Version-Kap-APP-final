@@ -1,0 +1,6 @@
+CSV HISTORICO DE TRUCKSBOOK
+Este archivo se incluye como respaldo para importarlo desde la aplicación KAPIBARA.
+No se carga automáticamente en Neon: iniciá sesión y usá la función Importar CSV dentro de la app, una vez que el despliegue esté conectado y comprobado.
+El enlace de perfil de TrucksBook ya está implementado en la tabla de conductores con el formato:
+https://trucksbook.eu/profile/ID
+Los IDs de perfil provienen del padrón conductores.txt / administración de IDs. El campo TrucksBookID de cada fila del CSV corresponde al registro del viaje y no debe reemplazar el ID de perfil del conductor.

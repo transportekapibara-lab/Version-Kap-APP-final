@@ -1,0 +1,120 @@
+KAPIBARA CEIBO LIVE - TELEMETRIA SCS SDK (ETS2)
+================================================
+
+QUÉ HACE
+--------
+Lee las coordenadas X/Z del camión dentro del mundo activo de Euro Truck Simulator 2
+mediante el SCS Telemetry SDK. El agente KAPIBARA transmite la posición virtual al
+servidor con un código individual del conductor. No usa TruckSim GPS, no usa el puerto
+31377 y no depende de una API de Map Ceibo.
+
+CÓMO FUNCIONA
+-------------
+1. El plugin scs-telemetry.dll se carga en ETS2 desde bin\win_x64\plugins.
+2. El plugin publica telemetría del juego en la memoria compartida Local\SCSTelemetry.
+3. KAPIBARA LIVE lee las coordenadas X/Y/Z de esa memoria cada pocos segundos.
+4. El agente envía la última posición al backend KAPIBARA.
+5. El panel transforma las coordenadas X/Z para dibujarlas sobre la imagen de Map Ceibo.
+
+IMPORTANTE SOBRE CEIBO
+----------------------
+El SDK entrega coordenadas del mundo del juego en metros, no latitud/longitud. Las
+coordenadas corresponden al mundo/mod cargado, pero para pintarlas correctamente sobre
+una imagen del mapa Ceibo hay que calibrar la imagen con tres puntos de referencia.
+Esta entrega incluye ese calibrador. No se incluye ni se redistribuye el mapa Ceibo.
+
+REQUISITOS
+----------
+- Windows 10/11 de 64 bits.
+- Euro Truck Simulator 2 de 64 bits.
+- Internet mientras se comparte la ubicación.
+- TrucksBook Client sigue funcionando como antes, pero el uso simultáneo de plugins
+  de telemetría puede causar interferencias. La documentación de TrucksBook advierte
+  que algunos plugins no son compatibles entre sí. Hacé primero una prueba corta.
+- Código individual generado en KAPIBARA > Mapa Ceibo LIVE > Seguimiento en vivo.
+
+INSTALAR EL DLL (UNA VEZ POR PC)
+-------------------------------
+1. Cerrá ETS2 y TrucksBook Client.
+2. Ejecutá INSTALAR-SCS-TELEMETRIA.bat. Si Windows lo pide, autorizá la escritura en
+   la carpeta del juego.
+3. Pegá la carpeta principal de ETS2 (donde está bin\win_x64\eurotrucks2.exe).
+4. El instalador descarga el plugin comunitario basado en el SDK de SCS, verifica su
+   SHA-256 y copia scs-telemetry.dll a bin\win_x64\plugins.
+5. Si detecta trucksbook_64.dll, te avisa del posible conflicto y pide confirmación.
+6. Abrí ETS2 y comprobá que arranca. El SDK puede mostrar su aviso de activación.
+7. Si hay cierres, errores o TrucksBook deja de registrar bien, cerrá el juego y
+   ejecutá DESINSTALAR-SCS-TELEMETRIA.bat. El instalador restaura el respaldo previo.
+
+VINCULAR CADA CONDUCTOR
+----------------------
+1. Un OWNER/ADMIN abre el panel KAPIBARA y genera el código del conductor.
+2. En KAPIBARA para Windows pegá el código en el panel de telemetría y pulsá
+   “Vincular e iniciar telemetría”. La app guarda el código y configura el servicio
+   automáticamente. No edites config.json ni ejecutes BAT.
+
+USAR KAPIBARA LIVE
+------------------
+1. Abrí TrucksBook Client y ETS2 como siempre.
+2. Entrá al mundo de Map Ceibo y subite al camión.
+3. Configurá una sola vez el archivo config.json ubicado en la carpeta de datos de
+   KAPIBARA (Windows: %APPDATA%\KAPIBARA Ceibo Live\live-agent\config.json).
+   Pegá el código individual generado desde KAPIBARA > Mapa Ceibo LIVE > Seguimiento
+   en vivo en el campo driverToken. No compartas ese código.
+4. Cerrá y volvé a abrir KAPIBARA Ceibo Live. El agente de telemetría se inicia
+   automáticamente en segundo plano; no hace falta ejecutar ningún BAT.
+5. Abrí ETS2, entrá al mundo y subite al camión. KAPIBARA transmitirá la posición
+   mientras la aplicación de Windows permanezca abierta.
+6. Si necesitás revisar el agente, consultá agent.log en esa misma carpeta live-agent.
+   El panel se actualiza cada 10 segundos. Una señal con más de 30 segundos aparece
+   como desconectada.
+
+CALIBRAR EL MAPA CEIBO (SOLO EN EL EQUIPO QUE LO VISUALIZA)
+----------------------------------------------------------
+1. Conseguí una imagen limpia de vista superior del mapa Ceibo (PNG/JPG/WebP).
+2. En el panel de KAPIBARA, cargá esa imagen.
+3. Colocá el camión en un punto reconocible y anotá X/Z en la consola del agente.
+4. Hacé clic en el mismo lugar de la imagen, ingresá X/Z y guardá el punto.
+5. Repetí en otros dos lugares bien separados y no alineados.
+6. Pulsá Calibrar mapa. Las posiciones en vivo se dibujarán como marcadores con el
+   nombre del conductor.
+
+La imagen y calibración quedan guardadas en el navegador/equipo de administración que
+las carga. Para que otro administrador lo vea, también tendrá que cargar y calibrar
+su propia imagen.
+
+SOLUCIÓN DE PROBLEMAS
+---------------------
+- No aparece Local\SCSTelemetry: comprobar que el DLL está en bin\win_x64\plugins y
+  que ETS2 se abrió después de instalarlo.
+- El agente no arranca: comprobar que config.json contiene un driverToken válido y
+  revisar agent.log dentro de %APPDATA%\KAPIBARA Ceibo Live\live-agent.
+- El agente queda esperando: entrar al mundo, subirse al camión y comprobar que el
+  código personal y la URL estén bien configurados.
+- Coordenadas en consola pero no en el panel: revisar conexión a Internet, URL y código.
+- El camión no cae sobre la carretera: revisar que la imagen sea vista superior y que
+  los tres puntos correspondan exactamente con la ubicación usada para leer X/Z.
+- TrucksBook falla o ETS2 se cierra: quitar el DLL con DESINSTALAR-SCS-TELEMETRIA.bat.
+
+PRIVACIDAD
+----------
+Solo se comparte la posición virtual dentro de ETS2 mientras el agente está abierto.
+No se obtiene la ubicación física del conductor ni se leen archivos personales. Cada
+conductor debe estar informado de que su posición dentro del juego será visible para
+los administradores de KAPIBARA.
+
+FUENTES TÉCNICAS
+----------------
+- SCS Telemetry SDK: https://blog.scssoft.com/2015/02/a-look-on-technical-side-telemetry-sdk.html
+- Plugin SCS SDK: https://github.com/truckermudgeon/scs-sdk-plugin/releases/tag/v1.12.1
+- Diseño de memoria compartida: https://github.com/truckermudgeon/scs-sdk-plugin
+
+LÍMITES DE ESTA ENTREGA
+----------------------
+- Es una integración preparada para probar, no una validación en la PC de cada chofer.
+- No pude ejecutar ETS2 1.62.4, TrucksBook y Map Ceibo en el mismo equipo desde aquí.
+- El plugin es de terceros y TrucksBook advierte que algunos plugins de telemetría pueden
+  interferir. La instalación hace respaldo y tiene desinstalación, pero no garantiza
+  compatibilidad con todas las combinaciones de mods y plugins.
+- La ubicación X/Z se obtiene del mundo del juego; la alineación sobre Ceibo depende de
+  la imagen exacta y de una calibración correcta.

@@ -1,0 +1,5 @@
+{
+  "driverToken": "PEGAR_AQUI_EL_CODIGO_QUE_GENERA_KAPIBARA",
+  "kapibaraApiUrl": "https://kapibara-windows.vercel.app/api/fleet/live",
+  "sendEverySeconds": 5
+}
