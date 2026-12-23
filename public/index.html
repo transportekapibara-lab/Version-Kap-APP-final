@@ -10,7 +10,7 @@
 <body>
   <main class="container">
     <header class="card header-card">
-<div class="brand">
+      <div class="brand">
         <img src="./carpinchito.png" alt="Transporte Kapibara" class="logo" />
         <div class="brand-copy">
           <h1 class="brand-title">PANEL | TRANSPORTE KAPIBARA</h1>
@@ -95,7 +95,7 @@
 
     <section id="fleetWorkspace" class="card hidden">
       <div class="fleet-heading">
-        <div><h2>🗺️ KAPIBARA CEIBO LIVE</h2><p class="muted">Ubicación en vivo de los conductores de ETS2 · Map Ceibo</p></div>
+        <div><h2>KAPIBARA CEIBO LIVE</h2><p class="muted">Ubicación en vivo de los conductores de ETS2 · Map Ceibo</p></div>
         <button id="fleetRefresh" class="btn btn-secondary">Actualizar</button>
       </div>
       <div id="fleetMessage" class="msg"></div>
@@ -114,47 +114,8 @@
           <p id="desktopControlsMessage" class="muted" role="status"></p>
         </div>
       </div>
-      <div class="fleet-layout">
-        <div class="fleet-panel">
-          <h3>Vehículos de la empresa</h3>
-          <div id="fleetVehicles"></div>
-        </div>
-        <div class="fleet-side">
-          <form id="vehicleForm" class="fleet-form">
-            <h3>+ Registrar camión</h3>
-            <label>Nombre identificador<input name="name" placeholder="Ej. Scania de Perty" required maxlength="80"></label>
-            <label>Marca<input name="brand" placeholder="Scania" required></label>
-            <label>Modelo<input name="model" placeholder="R 450" required></label>
-            <label>Patente / matrícula<input name="plate" placeholder="Opcional"></label>
-            <label>Color / configuración<input name="color" placeholder="Azul, 6x2..."></label>
-            <label>Kilometraje actual<input name="odometer" type="number" min="0" value="0"></label>
-            <label>Observaciones<input name="notes" placeholder="Notas del vehículo"></label>
-            <button class="btn btn-success" type="submit">Guardar vehículo</button>
-          </form>
-          <form id="assignmentForm" class="fleet-form">
-            <h3>Asignar camión</h3>
-            <label>Vehículo<select name="vehicleId" id="assignVehicle" required></select></label>
-            <label>Conductor<select name="driver" id="assignDriver" required></select></label>
-            <label>Observaciones<input name="notes" placeholder="Turno, acuerdo, etc."></label>
-            <button class="btn btn-info" type="submit">Confirmar asignación</button>
-          </form>
-          <form id="maintenanceForm" class="fleet-form">
-            <h3>Registrar mantenimiento</h3>
-            <label>Vehículo<select name="vehicleId" id="maintenanceVehicle" required></select></label>
-            <label>Tipo<select name="type"><option>Revisión</option><option>Reparación</option><option>Neumáticos</option><option>Motor</option><option>Transmisión</option><option>Otro</option></select></label>
-            <label>Descripción<input name="description" placeholder="Trabajo realizado / pendiente" required></label>
-            <label>Fecha<input name="date" type="date"></label>
-            <label>Kilometraje<input name="odometer" type="number" min="0"></label>
-            <label>Costo virtual (opcional)<input name="cost" type="number" min="0"></label>
-            <button class="btn btn-amber" type="submit">Guardar mantenimiento</button>
-          </form>
-        </div>
-      </div>
-      <div class="fleet-panel"><h3>Asignaciones e historial</h3><div id="fleetAssignments"></div></div>
-      <div class="fleet-panel"><h3>Mantenimientos</h3><div id="fleetMaintenance"></div></div>
-      <div class="fleet-panel"><h3>Estadísticas de flota</h3><div id="fleetStats"></div></div>
       <div class="fleet-panel" id="livePairingPanel">
-        <h3>🔑 Vincular conductores al seguimiento en vivo</h3>
+        <h3>Vincular conductores al seguimiento en vivo</h3>
         <p class="muted">Generá un código individual para cada conductor. El código se muestra una sola vez; compartilo únicamente con ese conductor.</p>
         <form id="livePairingForm" class="fleet-form fleet-pairing-form">
           <label>Conductor<select id="livePairDriver" name="driver" required></select></label>
@@ -164,6 +125,7 @@
         <div id="liveTokensList"></div>
       </div>
     </section>
+
     <section id="adminWorkspace" class="card admin-workspace hidden">
       <div class="subtabs">
         <button class="subtab active" data-subtab="mine">Panel</button>
@@ -207,33 +169,35 @@
         </div>
       </form>
     </dialog>
+
     <dialog id="createStaffModal" class="card">
-  <h3>Agregar nueva cuenta de Staff</h3>
-  <form id="createStaffForm">
-    <label>Usuario
-      <input type="text" name="username" autocomplete="off" placeholder="ej. carlos" required />
-    </label>
-    <label>Nombre visible
-      <input type="text" name="name" autocomplete="off" placeholder="ej. Carlos" required />
-    </label>
-    <label>Rol
-      <select name="role" required>
-        <option value="USUARIO">USUARIO</option>
-        <option value="MODERADOR">MODERADOR</option>
-        <option value="ADMIN">ADMIN</option>
-        <option value="OWNER">OWNER</option>
-      </select>
-    </label>
-    <label>Contraseña inicial (mín. 4)
-      <input type="password" name="password" autocomplete="new-password" minlength="4" required />
-    </label>
-    <p id="createStaffMsg" class="msg"></p>
-    <div class="actions">
-      <button type="button" id="cancelCreateStaff" class="btn btn-secondary">Cancelar</button>
-      <button type="submit" class="btn btn-success">Crear cuenta</button>
-    </div>
-  </form>
-</dialog>
+      <h3>Agregar nueva cuenta de Staff</h3>
+      <form id="createStaffForm">
+        <label>Usuario
+          <input type="text" name="username" autocomplete="off" placeholder="ej. carlos" required />
+        </label>
+        <label>Nombre visible
+          <input type="text" name="name" autocomplete="off" placeholder="ej. Carlos" required />
+        </label>
+        <label>Rol
+          <select name="role" required>
+            <option value="USUARIO">USUARIO</option>
+            <option value="MODERADOR">MODERADOR</option>
+            <option value="ADMIN">ADMIN</option>
+            <option value="OWNER">OWNER</option>
+          </select>
+        </label>
+        <label>Contraseña inicial (mín. 4)
+          <input type="password" name="password" autocomplete="new-password" minlength="4" required />
+        </label>
+        <p id="createStaffMsg" class="msg"></p>
+        <div class="actions">
+          <button type="button" id="cancelCreateStaff" class="btn btn-secondary">Cancelar</button>
+          <button type="submit" class="btn btn-success">Crear cuenta</button>
+        </div>
+      </form>
+    </dialog>
+
     <section id="loginCard" class="auth-card">
       <img src="./kapibara-login-logo.png" alt="Transporte Kapibara" class="login-logo" />
       <h2>APP TRANSPORTE KAPIBARA</h2>
@@ -265,8 +229,10 @@
       <p class="login-footer">Transporte Kapibara © 2026</p>
     </section>
   </main>
+
   <script src="./fleet.js" type="module"></script>
   <script src="./app.js" type="module"></script>
+
   <footer class="app-footer">
     <a
       class="btn btn-discord"
@@ -276,10 +242,10 @@
     >
       Discord
     </a>
-        <a
+    <a
       class="btn btn-info"
-      href=""
-      download="
+      href="./releases/conductor.exe"
+      download="conductor.exe"
       rel="noopener noreferrer"
     >
       Buscar Actualizaciones
